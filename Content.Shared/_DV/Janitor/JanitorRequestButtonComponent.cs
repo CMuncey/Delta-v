@@ -1,3 +1,4 @@
+using Content.Shared.DeviceLinking;
 using Robust.Shared.Network;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
@@ -6,8 +7,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._DV.Janitor.Components;
 
 [RegisterComponent]
-public sealed partial class JanitorServiceRequestComputerComponent : Component
+public sealed partial class JanitorRequestButtonComponent : Component
 {
-    [DataField]
-    public string ComputerName = "Janitor Service Request Computer";
+    [DataField(required: true)]
+    public string Department = string.Empty;
 }

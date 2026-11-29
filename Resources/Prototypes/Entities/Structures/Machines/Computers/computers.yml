@@ -1,11 +1,11 @@
 - type: entity
   parent: BaseComputerAiAccess
-  id: ComputerJanitorServiceRequest
+  id: ComputerJanitorRequest
   name: janitor service request computer
   description: Used to show departments requesting janitorial services. Ignore the sprite
   components:
   - type: Computer
-    board: JanitorServiceRequestComputerCircuitboard
+    board: JanitorRequestComputerCircuitboard
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -38,26 +38,21 @@
         enum.WiresVisualLayers.MaintenancePanel:
           True: { visible: false }
           False: { visible: true }
-  - type: JanitorServiceRequestComputer
+  - type: JanitorRequestComputer
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: NTNet
     transmitFrequencyId: NTNet
   - type: PageSender
     autoLinkJobs: [Janitor]
-  # - type: ActivatableUI
-  #   singleUser: true
-  #   key: enum.AtmosAlertsComputerUiKey.Key
-  # - type: UserInterface
-  #   interfaces:
-  #       enum.AtmosAlertsComputerUiKey.Key:
-  #           type: AtmosAlertsComputerBoundUserInterface
-  #       enum.WiresUiKey.Key:
-  #         type: WiresBoundUserInterface
-  # - type: GuideHelp
-  #   guides:
-  #   - AtmosphericAlertsComputer
-  #   - DeviceMonitoringAndControl
+  - type: ActivatableUI
+    key: enum.JanitorRequestComputerUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.JanitorRequestComputerUiKey.Key:
+        type: JanitorRequestComputerBoundUserInterface
+      #enum.WiresUiKey.Key:
+        #type: WiresBoundUserInterface
 
 - type: entity
   parent: BaseComputerAiAccess

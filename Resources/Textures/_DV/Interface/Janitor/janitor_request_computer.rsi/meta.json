@@ -1,0 +1,17 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Original image by by Cmuncey (github) for ss14",
+    "size": {
+        "x": 19,
+        "y": 19
+    },
+    "states": [
+        {
+            "name": "request_on"
+        },
+        {
+            "name": "request_off"
+        }
+    ]
+}

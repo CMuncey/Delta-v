@@ -528,6 +528,18 @@
         Cable: 2
 
 - type: entity
+  id: JanitorRequestServerMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: janitor service server machine board
+  description: A machine printed circuit board for a janitor service server.
+  components:
+    - type: MachineBoard
+      prototype: JanitorRequestServer
+      stackRequirements:
+        Steel: 1
+        Cable: 2
+
+- type: entity
   id: CryoPodMachineCircuitboard
   parent: BaseMachineCircuitboard
   name: cryo pod machine board

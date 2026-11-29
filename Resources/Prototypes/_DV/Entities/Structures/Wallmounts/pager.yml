@@ -133,3 +133,15 @@
     drawdepth: SmallObjects
     sprite: _DV/Structures/Wallmounts/pager_frame.rsi
     state: doorbell_frame
+
+- type: entity
+  parent: ButtonFrame
+  id: PagerButtonFramePurple
+  name: pager button frame
+  suffix: Janitor Request
+  description: It's a frame to help bring attention to the janitor service request button.
+  components:
+  - type: Sprite
+    drawdepth: SmallObjects
+    sprite: _DV/Structures/Wallmounts/pager_frame.rsi
+    state: janitor_frame

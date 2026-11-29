@@ -1,0 +1,109 @@
+- type: entity
+  parent: BaseWallmountMetallic
+  id: JanitorRequestButtonBase
+  name: janitor service request button
+  categories: [DoNotMap]
+  description: A button used to request janitorial services to the department.
+  components:
+  - type: WallMount
+    arc: 360
+  - type: Construction
+    graph: PagerButtonGraph
+    node: PagerButtonNode
+  - type: StationAiWhitelist
+  - type: Sprite
+    drawdepth: SmallObjects
+    sprite: _DV/Structures/Wallmounts/pager.rsi
+    layers:
+    - state: "doorbell"
+      map: ["enum.PagerButtonVisualLayers.Base"]
+  - type: UseDelay
+    delay: 1
+  - type: Rotatable
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: NTNet
+    transmitFrequencyId: NTNet
+  - type: Transform
+    anchored: false
+  - type: JanitorRequestButton
+    department: Invalid
+  #  pressState: doorbellpressed
+  #  unpressedState: doorbell
+  #  pressSound:
+  #    path: /Audio/Effects/Cargo/ping.ogg
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -8
+
+- type: entity
+  parent: JanitorRequestButtonBase
+  id: JanitorRequestButtonCommand
+  suffix: Command
+  components:
+  - type: JanitorRequestButton
+    department: Command
+
+- type: entity
+  parent: JanitorRequestButtonBase
+  id: JanitorRequestButtonEngineering
+  suffix: Engineering
+  components:
+  - type: JanitorRequestButton
+    department: Engineering
+
+- type: entity
+  parent: JanitorRequestButtonBase
+  id: JanitorRequestButtonEpistemics
+  suffix: Epistemics
+  components:
+  - type: JanitorRequestButton
+    department: Epistemics
+
+- type: entity
+  parent: JanitorRequestButtonBase
+  id: JanitorRequestButtonJustice
+  suffix: Justice
+  components:
+  - type: JanitorRequestButton
+    department: Justice
+
+- type: entity
+  parent: JanitorRequestButtonBase
+  id: JanitorRequestButtonLogistics
+  suffix: Logistics
+  components:
+  - type: JanitorRequestButton
+    department: Logistics
+
+- type: entity
+  parent: JanitorRequestButtonBase
+  id: JanitorRequestButtonMedical
+  suffix: Medical
+  components:
+  - type: JanitorRequestButton
+    department: Medical
+
+- type: entity
+  parent: JanitorRequestButtonBase
+  id: JanitorRequestButtonSecurity
+  suffix: Security
+  components:
+  - type: JanitorRequestButton
+    department: Security

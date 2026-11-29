@@ -1,0 +1,14 @@
+<BoxContainer
+    xmlns="https://spacestation14.io"
+    xmlns:ui="clr-namespace:Content.Client._DV.UserInterfaces"
+    xmlns:xe="clr-namespace:Content.Client.UserInterface.XamlExtensions"
+    VerticalExpand="True"
+    Orientation="Vertical">
+
+    <BoxContainer Name="DepartmentContainer" Orientation="Vertical" HorizontalExpand="True">
+        <Label Name="DepartmentsHeaderLabel" Text="Departments" HorizontalAlignment="Center" />
+        <PanelContainer Name="DepartmentsDivider" StyleClasses="LowDivider" />
+        <BoxContainer Name="Departments" Margin="0 5 0 0" Orientation="Vertical" HorizontalExpand="True" />
+    </BoxContainer>
+
+</BoxContainer>

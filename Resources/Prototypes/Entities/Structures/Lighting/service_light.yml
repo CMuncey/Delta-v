@@ -1,7 +1,8 @@
 - type: entity
   parent: Poweredlight
-  id: JanitorServiceLight
+  id: JanitorRequestLightBase
   name: janitorial service light
+  categories: [DoNotMap]
   description: A wall-mounted janitorial sign. If the light is blinking, a janitor's service is required.
   components:
   - type: Sprite
@@ -29,9 +30,65 @@
       types:
         Heat: 5
     popupText: powered-light-component-burn-hand
-  - type: JanitorServiceLight
-    department: Medical
+  - type: JanitorRequestLight
+    department: Invalid
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: NTNet
     transmitFrequencyId: NTNet
+
+- type: entity
+  parent: JanitorRequestLightBase
+  id: JanitorRequestLightCommand
+  suffix: Command
+  components:
+  - type: JanitorRequestLight
+    department: Command
+
+- type: entity
+  parent: JanitorRequestLightBase
+  id: JanitorRequestLightEngineering
+  suffix: Engineering
+  components:
+  - type: JanitorRequestLight
+    department: Engineering
+
+- type: entity
+  parent: JanitorRequestLightBase
+  id: JanitorRequestLightEpistemics
+  suffix: Epistemics
+  components:
+  - type: JanitorRequestLight
+    department: Epistemics
+
+- type: entity
+  parent: JanitorRequestLightBase
+  id: JanitorRequestLightJustice
+  suffix: Justice
+  components:
+  - type: JanitorRequestLight
+    department: Justice
+
+- type: entity
+  parent: JanitorRequestLightBase
+  id: JanitorRequestLightLogistics
+  suffix: Logistics
+  components:
+  - type: JanitorRequestLight
+    department: Logistics
+
+- type: entity
+  parent: JanitorRequestLightBase
+  id: JanitorRequestLightMedical
+  suffix: Medical
+  components:
+  - type: JanitorRequestLight
+    department: Medical
+
+- type: entity
+  parent: JanitorRequestLightBase
+  id: JanitorRequestLightSecurity
+  suffix: Security
+  components:
+  - type: JanitorRequestLight
+    department: Security
