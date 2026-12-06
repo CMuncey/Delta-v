@@ -1,0 +1,118 @@
+- type: entity
+  id: JanitorRequestPanelWallmount
+  parent: BaseWallmountMachine
+  name: janitor service request panel
+  components:
+  - type: StationAiWhitelist
+  - type: Sprite
+    sprite: _DV/Structures/Machines/janitor_request_panel.rsi
+    layers:
+    - state: "panel"
+    - state: "screen"
+      visible: false
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+    - state: "wires"
+      visible: false
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: "dept-light-1"
+      visible: false
+      map: ["enum.JanitorRequestVisualLayers.DeptLight1"]
+    - state: "dept-light-2"
+      visible: false
+      map: ["enum.JanitorRequestVisualLayers.DeptLight2"]
+    - state: "dept-light-3"
+      visible: false
+      map: ["enum.JanitorRequestVisualLayers.DeptLight3"]
+    - state: "dept-light-4"
+      visible: false
+      map: ["enum.JanitorRequestVisualLayers.DeptLight4"]
+    - state: "dept-light-5"
+      visible: false
+      map: ["enum.JanitorRequestVisualLayers.DeptLight5"]
+    - state: "dept-light-6"
+      visible: false
+      map: ["enum.JanitorRequestVisualLayers.DeptLight6"]
+    - state: "dept-light-7"
+      visible: false
+      map: ["enum.JanitorRequestVisualLayers.DeptLight7"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: {visible: true}
+          False: {visible: false}
+        enum.JanitorRequestVisualLayers.DeptLight1:
+          True: {visible: true}
+          False: {visible: false}
+        enum.JanitorRequestVisualLayers.DeptLight2:
+          True: {visible: true}
+          False: {visible: false}
+        enum.JanitorRequestVisualLayers.DeptLight3:
+          True: {visible: true}
+          False: {visible: false}
+        enum.JanitorRequestVisualLayers.DeptLight4:
+          True: {visible: true}
+          False: {visible: false}
+        enum.JanitorRequestVisualLayers.DeptLight5:
+          True: {visible: true}
+          False: {visible: false}
+        enum.JanitorRequestVisualLayers.DeptLight6:
+          True: {visible: true}
+          False: {visible: false}
+        enum.JanitorRequestVisualLayers.DeptLight7:
+          True: {visible: true}
+          False: {visible: false}
+      enum.JanitorRequestVisuals.Department1:
+        enum.JanitorRequestVisualLayers.DeptLight1:
+          True: {state: "dept-light-1"}
+          False: {state: "dept-light-off"}
+      enum.JanitorRequestVisuals.Department2:
+        enum.JanitorRequestVisualLayers.DeptLight2:
+          True: {state: "dept-light-2"}
+          False: {state: "dept-light-off"}
+      enum.JanitorRequestVisuals.Department3:
+        enum.JanitorRequestVisualLayers.DeptLight3:
+          True: {state: "dept-light-3"}
+          False: {state: "dept-light-off"}
+      enum.JanitorRequestVisuals.Department4:
+        enum.JanitorRequestVisualLayers.DeptLight4:
+          True: {state: "dept-light-4"}
+          False: {state: "dept-light-off"}
+      enum.JanitorRequestVisuals.Department5:
+        enum.JanitorRequestVisualLayers.DeptLight5:
+          True: {state: "dept-light-5"}
+          False: {state: "dept-light-off"}
+      enum.JanitorRequestVisuals.Department6:
+        enum.JanitorRequestVisualLayers.DeptLight6:
+          True: {state: "dept-light-6"}
+          False: {state: "dept-light-off"}
+      enum.JanitorRequestVisuals.Department7:
+        enum.JanitorRequestVisualLayers.DeptLight7:
+          True: {state: "dept-light-7"}
+          False: {state: "dept-light-off"}
+  - type: ActivatableUIRequiresPower
+  - type: ActivatableUI
+    key: enum.JanitorRequestComputerUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.JanitorRequestComputerUiKey.Key:
+        type: JanitorRequestComputerBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: WiresPanel
+  - type: Wires
+    boardName: wires-board-name-vendingmachine
+    layoutId: Vending
+  - type: WiresVisuals
+  - type: Electrified
+    enabled: false
+    usesApcPower: true
+  - type: Rotatable
+  - type: JanitorRequestComputer
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: NTNet
+    transmitFrequencyId: NTNet
+  - type: AccessReader
+    access: [["Janitor"]]

@@ -1,7 +1,7 @@
 - type: entity
   id: JanitorRequestServer
   parent: [ BaseMachinePowered, ConstructibleMachine ]
-  name: janitor service server
+  name: janitor service request server
   description: Receives and relays janitorial service requests
   components:
   - type: Sprite
@@ -25,21 +25,21 @@
   - type: PageSender
     autoLinkJobs: [Janitor]
   - type: JanitorRequestServer
-    departments:
+    departmentSetup:
       - deptName: department-Command
-        pageName: department-janitor-page-name-Command
+        index: enum.JanitorRequestVisuals.Department1
       - deptName: department-Engineering
-        pageName: department-janitor-page-name-Engineering
+        index: enum.JanitorRequestVisuals.Department2
       - deptName: department-Epistemics
-        pageName: department-janitor-page-name-Epistemics
+        index: enum.JanitorRequestVisuals.Department3
       - deptName: department-Logistics
-        pageName: department-janitor-page-name-Logistics
+        index: enum.JanitorRequestVisuals.Department4
       - deptName: department-Justice
-        pageName: department-janitor-page-name-Justice
+        index: enum.JanitorRequestVisuals.Department5
       - deptName: department-Medical
-        pageName: department-janitor-page-name-Medical
+        index: enum.JanitorRequestVisuals.Department6
       - deptName: department-Security
-        pageName: department-janitor-page-name-Security
+        index: enum.JanitorRequestVisuals.Department7
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: NTNet

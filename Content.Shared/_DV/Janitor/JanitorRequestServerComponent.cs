@@ -2,17 +2,18 @@ using Robust.Shared.Network;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._DV.Janitor.Components;
 
 [RegisterComponent]
 public sealed partial class JanitorRequestServerComponent : Component
 {
-    [DataDefinition]
+    [DataDefinition, Serializable, NetSerializable]
     public sealed partial class RequestEntry
     {
         [DataField]
-        public string PageName = String.Empty;
+        public Enum? DepartmentIndex = null;
 
         [DataField]
         public bool Request = false;
@@ -21,18 +22,21 @@ public sealed partial class JanitorRequestServerComponent : Component
         public TimeSpan NextAlertTime = TimeSpan.Zero;
     }
 
-    [DataDefinition]
-    public sealed partial class DepartmentName
+    [DataDefinition, Serializable, NetSerializable]
+    public sealed partial class DeptInfo
     {
         [DataField(required: true)]
         public LocId DeptName;
 
-        [DataField(required: true)]
-        public LocId PageName;
+        [DataField]
+        public Enum? Index = null;
     }
 
     [DataField(required: true)]
-    public List<DepartmentName> Departments = new();
+    public List<DeptInfo> DepartmentSetup = new();
+
+    [ViewVariables(VVAccess.ReadWrite)]
+    public Dictionary<string, RequestEntry> Requests = new();
 
     [DataField]
     public TimeSpan AlertDelayTime = TimeSpan.FromSeconds(120);
@@ -42,7 +46,4 @@ public sealed partial class JanitorRequestServerComponent : Component
 
     [DataField]
     public LocId PageMsg = "janitor-service-pager-msg";
-
-    [ViewVariables(VVAccess.ReadWrite)]
-    public Dictionary<string, RequestEntry> Requests = new();
 }

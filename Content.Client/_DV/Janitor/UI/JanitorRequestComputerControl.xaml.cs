@@ -53,12 +53,12 @@ public sealed partial class JanitorRequestComputerControl : BoxContainer
         // Update the request field
         foreach (var dept in state.Departments)
             if (DepartmentRequestTextures.ContainsKey(dept.Key))
-                DepartmentRequestTextures[dept.Key].Texture = GetRequestTexture(dept.Value);
+                DepartmentRequestTextures[dept.Key].Texture = GetRequestTexture(dept.Value.Request);
 
         return;
     }
 
-    private BoxContainer CreateDepartmentEntry(string department, bool request)
+    private BoxContainer CreateDepartmentEntry(string department, JanitorRequestServerComponent.RequestEntry request)
     {
         var entry = new BoxContainer
         {
@@ -70,7 +70,7 @@ public sealed partial class JanitorRequestComputerControl : BoxContainer
         var RequestTexture = new TextureRect
         {
             SetSize = new Vector2(19, 19),
-            Texture = GetRequestTexture(request),
+            Texture = GetRequestTexture(request.Request),
             //Text = String.Format("{0}", ( request ? "T" : "F" )),
             //HorizontalAlignment = HAlignment.Center
         };

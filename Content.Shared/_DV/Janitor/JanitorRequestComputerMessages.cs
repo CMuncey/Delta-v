@@ -17,7 +17,7 @@ public sealed class JanitorRequestComputerUiDismissMessage(string department) : 
 }
 
 [Serializable, NetSerializable]
-public struct JanitorRequestComputerUiState(Dictionary<string, bool> departments)
+public struct JanitorRequestComputerUiState(Dictionary<string, JanitorRequestServerComponent.RequestEntry> departments)
 {
-    public readonly Dictionary<string, bool> Departments = departments;
+    public readonly Dictionary<string, JanitorRequestServerComponent.RequestEntry> Departments = departments;
 }

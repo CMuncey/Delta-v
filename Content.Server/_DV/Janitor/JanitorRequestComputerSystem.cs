@@ -13,6 +13,7 @@ namespace Content.Server._DV.Janitor.Systems;
 
 public sealed class JanitorRequestComputerSystem : EntitySystem
 {
+    [Dependency] private readonly AppearanceSystem _appearance = default!;
     [Dependency] private readonly DeviceNetworkSystem _deviceNetworkSystem = default!;
     [Dependency] private readonly UserInterfaceSystem _uiSystem = default!;
     [Dependency] private readonly IGameTiming _gameTiming = default!;
@@ -66,23 +67,35 @@ public sealed class JanitorRequestComputerSystem : EntitySystem
         if (!args.Data.TryGetValue(JanitorRequestConstants.Response, out bool response) || response == false)
             return;
 
-        if (!args.Data.TryGetValue(JanitorRequestConstants.Payload, out Dictionary<string, bool>? payload))
+        if (!args.Data.TryGetValue(JanitorRequestConstants.Payload, out Dictionary<string, JanitorRequestServerComponent.RequestEntry>? payload))
             return;
 
         ent.Comp.Requests = payload;
 
-        UpdateUiState(ent.Owner, ent.Comp);
+        UpdateUiState(ent);
+        UpdateVisuals(ent);
 
         return;
     }
 
-    private void UpdateUiState(EntityUid uid, JanitorRequestComputerComponent comp)
+    private void UpdateUiState(Entity<JanitorRequestComputerComponent> ent)
     {
-        if (!_uiSystem.HasUi(uid, JanitorRequestComputerUiKey.Key))
+        if (!_uiSystem.HasUi(ent.Owner, JanitorRequestComputerUiKey.Key))
             return;
 
-        var state = new JanitorRequestComputerUiState(comp.Requests);
-        _uiSystem.ServerSendUiMessage(uid, JanitorRequestComputerUiKey.Key, new JanitorRequestComputerUiMessage(state));
+        var state = new JanitorRequestComputerUiState(ent.Comp.Requests);
+        _uiSystem.ServerSendUiMessage(ent.Owner, JanitorRequestComputerUiKey.Key, new JanitorRequestComputerUiMessage(state));
+        return;
+    }
+
+    private void UpdateVisuals(Entity<JanitorRequestComputerComponent> ent)
+    {
+        // Set the visual index values to their respective request values
+        // so that the panel sprite will light up that department's light
+        foreach (var rqst in ent.Comp.Requests)
+            if (rqst.Value.DepartmentIndex is { } index)
+                _appearance.SetData(ent.Owner, index, rqst.Value.Request);
+
         return;
     }
 

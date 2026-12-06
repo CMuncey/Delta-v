@@ -27,11 +27,11 @@ public sealed class JanitorRequestServerSystem : EntitySystem
 
     private void OnComponentStartup(Entity<JanitorRequestServerComponent> ent, ref ComponentStartup args)
     {
-        foreach (JanitorRequestServerComponent.DepartmentName dept in ent.Comp.Departments)
+        foreach (JanitorRequestServerComponent.DeptInfo dept in ent.Comp.DepartmentSetup)
         {
             string deptName = Loc.GetString(dept.DeptName);
             ent.Comp.Requests.Add(deptName, new JanitorRequestServerComponent.RequestEntry());
-            ent.Comp.Requests[deptName].PageName = Loc.GetString(dept.PageName);
+            ent.Comp.Requests[deptName].DepartmentIndex = dept.Index;
         }
 
         return;
@@ -107,18 +107,18 @@ public sealed class JanitorRequestServerSystem : EntitySystem
 
     private void HandleQueryPacket(Entity<JanitorRequestServerComponent> ent, string address)
     {
-        Dictionary<string, bool> departments = new();
+        //Dictionary<string, bool> departments = new();
 
         // Loop over each department and build out the list
-        foreach (var request in ent.Comp.Requests)
-            departments.Add(request.Key, request.Value.Request);
+        //foreach (var request in ent.Comp.Requests)
+            //departments.Add(request.Key, request.Value.Request);
 
         // Build a query command response and send it to whoever asked
         var payload = new NetworkPayload
         {
             [DeviceNetworkConstants.Command] = JanitorRequestConstants.Command.Query,
             [JanitorRequestConstants.Response] = true,
-            [JanitorRequestConstants.Payload] = departments
+            [JanitorRequestConstants.Payload] = ent.Comp.Requests
         };
 
         _deviceNetworkSystem.QueuePacket(ent.Owner, address, payload);
@@ -135,7 +135,7 @@ public sealed class JanitorRequestServerSystem : EntitySystem
         if (!ShouldSendPage(ent, department))
             return;
 
-        string msg = Loc.GetString(ent.Comp.PageMsg, ("dept", ent.Comp.Requests[department].PageName));
+        string msg = Loc.GetString(ent.Comp.PageMsg, ("dept", department));
         _pageSender.Notify(ent.Owner, msg);
         ent.Comp.Requests[department].NextAlertTime = _gameTiming.CurTime + ent.Comp.AlertDelayTime;
         return;
